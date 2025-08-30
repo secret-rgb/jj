@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat & Video Platform</title>
+  <style>
+    body { font-family: Arial; background: #f0f0f0; margin: 0; padding: 0; }
+    #chat-box { height: 300px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px; background: #fff; }
+    #message-input { width: 80%; }
+    #send-btn, #video-btn { padding: 10px; margin: 5px; }
+    .admin-controls { margin-top: 20px; background: #eee; padding: 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>Welcome to the Chat Room</h2>
+  <div id="chat-box"></div>
+
+  <input type="text" id="message-input" placeholder="Type your message..." />
+  <button id="send-btn">Send</button>
+  <button id="video-btn">Start Video Call</button>
+
+  <div class="admin-controls" id="admin-panel" style="display:none;">
+    <h3>Admin Controls</h3>
+    <button onclick="kickUser()">Kick User</button>
+    <button onclick="muteUser()">Mute User</button>
+    <button onclick="broadcastMessage()">Broadcast Message</button>
+  </div>
+
+  <script>
+    const isAdmin = true; // Simulate admin login
+
+    if (isAdmin) {
+      document.getElementById('admin-panel').style.display = 'block';
+    }
+
+    document.getElementById('send-btn').onclick = () => {
+      const msg = document.getElementById('message-input').value;
+      const chatBox = document.getElementById('chat-box');
+      chatBox.innerHTML += `<p><strong>You:</strong> ${msg}</p>`;
+      document.getElementById('message-input').value = '';
+    };
+
+    document.getElementById('video-btn').onclick = () => {
+      alert("Video call feature coming soon!");
+      // Here you would integrate WebRTC or a third-party API
+    };
+
+    function kickUser() {
+      alert("User has been kicked.");
+    }
+
+    function muteUser() {
+      alert("User has been muted.");
+    }
+
+    function broadcastMessage() {
+      const chatBox = document.getElementById('chat-box');
+      chatBox.innerHTML += `<p><strong>Admin Broadcast:</strong> Please follow the rules.</p>`;
+    }
+  </script>
+
+</body>
+</html>
